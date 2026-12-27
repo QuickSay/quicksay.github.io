@@ -160,12 +160,17 @@ draft.onkeyup = event => {
   if (event.key === "Tab" && insertionEnd !== null) draft.setSelectionRange(insertionEnd, insertionEnd);
   insertionEnd = null;
 };
+function composing(event) {
+  return event.isComposing || event.keyCode === 229 || event.key === "Process";
+}
+
 draft.onkeydown = e => {
-  if (e.key === "Enter" && !e.isComposing && !e.shiftKey) {
+  if (composing(e)) return;
+  if (e.key === "Enter" && !e.shiftKey) {
     e.preventDefault();
     byId("chatForm").requestSubmit();
   }
-  if (e.key === "Escape" && !e.isComposing) {
+  if (e.key === "Escape") {
     if (results.length) selectPhrase(selected, true);
     else search.focus();
   }
@@ -191,7 +196,7 @@ byId("reset").onclick = () => {
 
 window.addEventListener("keydown", event => {
   const { key, code } = event;
-  if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+  if (composing(event) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       document.querySelector("dialog[open]")) return;
   const target = document.activeElement;
   const digit = /^\d$/.test(key) ? key : /^(?:Digit|Numpad)(\d)$/.exec(code)?.[1];
