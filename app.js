@@ -204,7 +204,7 @@ window.addEventListener("keydown", event => {
     const index = keys.indexOf(digit);
     if (!results[index]) return;
     event.preventDefault();
-    activate(index);
+    if (!event.repeat) activate(index);
     return;
   }
   if (key === "Escape" && target.closest(".panel")) {
@@ -236,8 +236,9 @@ window.addEventListener("keydown", event => {
       if (next % 2 !== selected % 2) next--;
     }
     selectPhrase(target === search ? 0 : next, true);
-  } else if (key === "Enter") activate(selected);
-  else return;
+  } else if (key === "Enter") {
+    if (!event.repeat) activate(selected);
+  } else return;
   event.preventDefault();
 }, true);
 
