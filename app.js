@@ -106,6 +106,9 @@ function render() {
       badge.setAttribute("aria-hidden", "true");
       button.append(badge);
     }
+    button.onfocus = () => {
+      if (i !== selected) selectPhrase(i, false);
+    };
     button.onclick = () => activate(i);
     list.append(button);
   });
