@@ -1,1 +1,208 @@
-ヾ(≧▽≦*)o
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>QuickSay · Windows 10/11 快捷短语工具</title>
+  <meta name="description" content="常打的话，存起来，以后点一下。QuickSay 是 Windows 10/11 上免费开源的快捷短语工具，适合聊天、快捷回复和输入常用 Prompt。在线试用，绿色免安装。">
+  <meta property="og:title" content="QuickSay · 常打的话，存起来，以后点一下。">
+  <meta property="og:description" content="Windows 10/11 快捷短语工具。按快捷键呼出，点一下就输入到光标处。来试试吧！">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quicksay.cn/">
+  <meta property="og:image" content="https://quicksay.cn/assets/quicksay.webp">
+  <meta property="og:image:alt" content="Windows 上的 QuickSay 短语面板">
+  <link rel="canonical" href="https://quicksay.cn/">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="backup.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.24.71-3.92-1.38-3.92-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.41-1.27.74-1.56-2.58-.29-5.3-1.29-5.3-5.75 0-1.27.46-2.31 1.2-3.13-.11-.3-.51-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.83 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.6.24 2.78.12 3.08a4.5 4.5 0 0 1 1.2 3.13c0 4.47-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.19c0 .32.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 12-12a1.5 1.5 0 0 1 2 0l3 3a1.5 1.5 0 0 1 0 2L9 20l-6 1zM14 5l5 5"/></symbol>
+    <symbol id="downloadIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M2 10a9 8 0 1 1 8 8l-6 2 1-4q-3-2-3-6Z"/><path d="M20 10q5 5-1 9l1 3-5-2h-2"/><path d="M7 10h.1m3.4 0h.1m3.4 0h.1" stroke-width="2.4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/logo.svg" width="38" height="38" alt="">QuickSay</a>
+      <nav aria-label="站内导航">
+        <a href="#uses">使用场景</a><a href="#screen">软件截图</a><a href="#start">快速上手</a><a href="#faq">常见问题</a>
+      </nav>
+      <a class="source" href="https://github.com/DarkKandaoMaster/QuickSay"><svg><use href="#github"/></svg>GitHub<svg class="small"><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="在线体验">
+      <h1>常打的话，<wbr>存起来，<wbr>以后<span>点一下<svg aria-hidden="true" viewBox="0 0 180 18" preserveAspectRatio="none"><path d="M4 14Q79 -1 176 8Q99 6 16 16" fill="var(--sky)" stroke="var(--sky)" stroke-width="4"/></svg></span>。</h1>
+      <p class="lead">Windows 10/11 快捷短语工具<span>，</span><br>聊天、快捷回复、常用 Prompt 都能用。</p>
+      <div class="desk" id="demo">
+        <section class="panel" aria-label="QuickSay 短语面板">
+          <div id="groups" aria-label="短语分组" role="group"></div>
+          <div class="window">
+            <div class="titlebar">
+              <strong><img src="assets/logo.svg" alt="" width="19" height="19">QuickSay</strong>
+              <button id="editMode" aria-pressed="false"><svg><use href="#edit"/></svg><span>编辑短语</span></button>
+              <button id="export"><svg><use href="#downloadIcon"/></svg>导出备份</button>
+            </div>
+            <div class="tools">
+              <button id="groupMenu" aria-controls="groups" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span>常用</span></button>
+              <label><svg><use href="#search"/></svg><input type="search" id="searchBox" placeholder="搜索短语" aria-label="搜索所有分组的短语"></label>
+              <button id="add" aria-label="添加短语" title="添加短语"><svg><use href="#plus"/></svg></button>
+            </div>
+            <div id="phrases" role="group" aria-label="点击输入短语"></div>
+          </div>
+        </section>
+        <svg class="transfer" aria-hidden="true" viewBox="0 0 82 60">
+          <path d="M6 22q23 24 67 2" stroke-dasharray="5 6"/>
+          <path d="m59 20 16 3-7 15"/>
+        </svg>
+        <section class="conversation" aria-label="模拟聊天">
+          <div class="chatbar">
+            <strong><svg><use href="#chat"/></svg>模拟聊天</strong>
+            <button id="reset" title="重置聊天"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 1 9"/></svg>重置</button>
+          </div>
+          <div id="history" role="log" aria-label="聊天记录" tabindex="0">
+            <div class="incoming">
+              <svg class="avatar" viewBox="0 0 40 40" aria-hidden="true">
+                <rect width="40" height="40" rx="10" fill="#ffe8bc"/>
+                <g stroke="#4e3824" stroke-width="1.7">
+                  <path d="M6 19Q5 4 10 8l5 4q6-2 10 0l6-5q3-1 3 12c10 18-36 18-28 0Z" fill="#ffbc60"/>
+                  <path d="M8 26q6-5 9-5t6 0q7 0 9 5c-1 6-22 6-24 0" stroke="none" fill="#fff9ed"/>
+                  <path d="M14 20v2m12-2v2m-9 2q2 2 3-1 2 3 3 1M11 24H8m21 0h3"/>
+                </g>
+              </svg>
+              <div><p class="bubble">在吗？发个颜文字看看～</p><img src="assets/orange.svg" width="126" height="86" alt="小橘猫正在敲键盘"></div>
+            </div>
+          </div>
+          <form id="chatForm">
+            <textarea id="draft" aria-label="聊天输入框" placeholder="点一条短语试试…" rows="2"></textarea>
+            <div><span id="count" aria-live="polite"></span>
+              <button id="send" disabled>发送<svg viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-7-8-3Zm8 3 10-11"/></svg></button>
+            </div>
+          </form>
+        </section>
+      </div>
+      <div class="hint" id="hint">
+        <span><svg viewBox="0 0 24 24"><path d="m4 3 16 10-7 1-3 7Z" fill="var(--sky)"/></svg>点击短语</span>
+        <span>按 <kbd>1</kbd><span id="keyRange">– <kbd id="lastKey">8</kbd></span> 输入</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> 选择，<kbd>Enter</kbd> 输入</span>
+      </div>
+      <p id="editHint" hidden>选择要修改的短语，或点「完成编辑」退出。</p>
+      <p class="mobileHint">点短语输入，点「＋」加自己的短语。</p>
+      <div class="downloads" id="download">
+        <a class="primary" href="https://github.com/DarkKandaoMaster/QuickSay/releases/download/QuickSay_v2.2.0/QuickSay.exe"><svg><use href="#downloadIcon"/></svg>GitHub 下载</a>
+        <div class="cloud">
+          <a href="https://wwlt.lanzoum.com/b014wmlo5g" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9M12 11v10m-4-4 4 4 4-4"/></svg>蓝奏云下载</a>
+          <button id="password" title="复制提取码 star" aria-label="复制蓝奏云提取码 star"><span>提取码 star</span><svg><use href="#copy"/></svg></button>
+        </div>
+      </div>
+      <p class="version"><svg viewBox="0 0 16 16" fill="currentColor" stroke="none"><path fill="currentColor" stroke="none" d="M0 2 6.5 1v6.5H0zM7.5.9 16 0v7.5H7.5zM0 8.5h6.5V15L0 14zm7.5 0H16V16l-8.5-1z"/></svg>Windows 10/11　·　<a href="https://github.com/DarkKandaoMaster/QuickSay/releases/tag/QuickSay_v2.2.0">v2.2.0</a>　·　绿色免安装　·　13.2 MiB</p>
+      <output id="status" role="status"></output>
+    </section>
+    <div class="wrap sections">
+      <section id="uses">
+        <h2>哪些话值得存起来？</h2>
+        <div class="columns">
+          <article>
+            <svg viewBox="0 0 68 54" aria-hidden="true">
+              <path fill="var(--sky)" d="M36 18h20q9 0 9 10v6q0 7-6 8l1 8-10-7H36q-8 0-8-9v-7q0-9 8-9Z"/>
+              <path fill="var(--paper)" d="M13 5h26q9 0 9 9v10q0 9-9 9H23l-12 9 1-9q-9-1-9-9V14q0-9 10-9Z"/>
+              <path d="m13 16 5 3-5 2m24-5-5 3 5 2m-15 1q3 6 7 0M54 9l4-6m0 11 7-2"/>
+            </svg>
+            <h3>聊天发颜文字</h3>
+            <p>喜欢的颜文字存一组。下次聊天，终于不用翻半天聊天记录了。</p>
+            <a href="#demo" data-group="1">试试颜文字 <span>→</span></a>
+          </article>
+          <article>
+            <svg viewBox="0 0 68 54" aria-hidden="true">
+              <path d="M11 28a22 22 0 0 1 44 0v8q1 13-20 12"/>
+              <path fill="var(--sky)" d="M10 23q8-2 8 4v9q0 5-8 4t-7-9q0-7 7-8Zm45 0q-7-1-7 4v9q0 5 7 4t7-9q0-7-7-8Z"/>
+              <rect x="26" y="45" width="12" height="6" rx="3" fill="var(--paper)"/>
+              <path d="M24 25h17m-17 7h11"/>
+            </svg>
+            <h3>客服快捷回复</h3>
+            <p>发货时间、退换货流程，每天都有人问。写好一次，改个单号就能发。</p>
+            <a href="#demo" data-group="2">试试客服回复 <span>→</span></a>
+          </article>
+          <article>
+            <svg viewBox="0 0 68 54" aria-hidden="true">
+              <rect x="3" y="9" width="52" height="38" rx="6" fill="var(--paper)"/>
+              <path d="M3 19h38M10 14h1m5 0h1m5 0h1M12 26l7 6-7 6m12 0h11"/>
+              <path fill="var(--sky)" d="M51 2q2 12 14 14-12 2-14 14-2-12-14-14Q49 14 51 2Z"/>
+            </svg>
+            <h3>常用 Prompt</h3>
+            <p>润色文章、整理会议记录、检查代码。几百字的要求，点一下就输完了。</p>
+            <a href="#demo" data-group="3">试试长提示词 <span>→</span></a>
+          </article>
+        </div>
+      </section>
+      <section id="screen">
+        <div>
+          <h2>软件截图</h2>
+          <p>我的 AI 提示词分了好几组，每组排成两列。</p>
+          <ul>
+            <li>左边切分组，上面搜短语。</li>
+            <li>短语太长？加个备注，列表里就只显示备注。</li>
+            <li>点图钉固定窗口，连续输入好几条。</li>
+          </ul>
+          <button id="enlarge"><svg><use href="#search"/></svg>查看原图</button>
+        </div>
+        <button class="preview" aria-label="放大软件截图"><img src="assets/quicksay.webp" alt="QuickSay 的 AI 提示词分组，短语分两列排列，右上角有蓝色快捷键角标" loading="lazy" width="770" height="797"></button>
+      </section>
+      <section id="start">
+        <h2>三步上手</h2>
+        <ol class="columns">
+          <li><h3>下载，双击运行</h3><p>把 <a href="#download">QuickSay.exe</a> 放进单独的文件夹，双击打开就能用。</p></li>
+          <li><h3>存一句常用的话</h3><p>点击面板上的 <kbd>＋</kbd>，填好短语内容，保存。想改就右键点这条短语。</p></li>
+          <li><h3>呼出面板，点一下</h3><p>把光标放到要输入的地方，按 <span class="shortcut"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd></span> 呼出面板，点一下。</p></li>
+        </ol>
+      </section>
+      <section id="faq">
+        <h2>常见问题</h2>
+        <details><summary>我的短语存在哪里？</summary><p>存在电脑本地。打开 QuickSay.exe 所在的文件夹，里面的 data/phrases.json 存分组和短语，data/settings.json 存设置。网页演示里的修改只保留到刷新前，想留着用记得先导出备份。</p></details>
+        <details><summary>怎么把网页上的短语放进 QuickSay？</summary><p>在演示面板点「导出备份」。打开 QuickSay 的「设置 → 常规设置 → 备份与恢复」，先导出原来的备份，再点「导入备份」选择刚下载的文件。导入会覆盖全部设置、分组和短语，随后软件会自动重启。</p></details>
+        <details><summary>怎么更新到最新版？</summary><p>退出 QuickSay，用新版 QuickSay.exe 替换旧版，保留 data 文件夹。还在用 v1.x 的朋友，请保留 config.json、data.json 和 tab.json，详见 <a href="https://github.com/DarkKandaoMaster/QuickSay#如何更新">更新说明</a>。</p></details>
+        <details><summary>免费吗？用的什么开源协议？</summary><p>免费，源码放在 <a href="https://github.com/DarkKandaoMaster/QuickSay">GitHub</a>，采用 <a href="https://github.com/DarkKandaoMaster/QuickSay/blob/QuickSay_v2.2.0/LICENSE">MIT 许可证</a>。如果觉得好用，记得点个 Star！</p></details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div><a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32">QuickSay</a><span>砍刀 / DarkKandaoMaster</span></div>
+      <div class="note"><h3>砍刀的碎碎念</h3><p>一开始写 QuickSay，只是为了方便自己聊天发颜文字。后来在吾爱破解火了起来，现在好多人拿它输 Prompt。谢谢大家喜欢！ヾ(≧▽≦*)o</p></div>
+      <div class="links"><a href="https://github.com/DarkKandaoMaster/QuickSay">GitHub ↗</a><a href="https://github.com/DarkKandaoMaster/QuickSay/issues">反馈问题 · Issues ↗</a><a href="https://www.52pojie.cn/thread-2129139-1-1.html">吾爱破解原帖 ↗</a></div>
+    </div>
+  </footer>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="editForm">
+      <h2 id="editorTitle">添加短语</h2>
+      <label>分组<select id="category"></select></label>
+      <label>短语内容<textarea id="content" rows="6" required autofocus></textarea></label>
+      <label>备注（选填，在面板中代替正文显示）<input id="remark" type="text"></label>
+      <p>刷新网页会还原示例。想留着用，保存后请导出备份。</p>
+      <div class="actions"><button type="button" data-close>取消</button><button class="primary">保存</button></div>
+    </form>
+  </dialog>
+  <dialog id="backup" aria-labelledby="backupTitle">
+    <h2 id="backupTitle">导出备份</h2>
+    <p id="summary"></p>
+    <p>在 QuickSay「设置 → 常规设置 → 备份与恢复」里选「导入备份」。</p>
+    <p><strong>导入会覆盖 QuickSay 的全部设置、分组和短语。</strong>请先在软件里导出原备份，单独保存。</p>
+    <div class="actions"><button data-close>取消</button><button id="saveFile" class="primary">下载备份</button></div>
+    <div id="exportError" role="alert"></div>
+  </dialog>
+  <dialog id="lightbox" aria-label="软件截图原图">
+    <button data-close aria-label="关闭原图">×</button>
+    <img alt="Windows 版 QuickSay 短语面板">
+  </dialog>
+</body>
+</html>
