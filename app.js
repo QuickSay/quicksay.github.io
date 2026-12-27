@@ -230,7 +230,8 @@ window.addEventListener("keydown", event => {
   if (!results.length || rect.bottom <= 0 || rect.top >= innerHeight) return;
   if (key === "Enter" && tabs.contains(target)) return;
   if (target === search && !["ArrowUp", "ArrowDown", "Enter"].includes(key)) return;
-  const digit = /^\d$/.test(key) ? key : /^(?:Digit|Numpad)(\d)$/.exec(code)?.[1];
+  // 小键盘只认实际打出的数字：NumLock 关闭时它是方向键，不能按键位当数字
+  const digit = /^\d$/.test(key) ? key : /^Digit(\d)$/.exec(code)?.[1];
   if (digit) {
     if (!digitKeys.checked || event.target === draft || event.target === search) return;
     const index = keys.indexOf(digit);
