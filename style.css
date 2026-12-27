@@ -244,7 +244,7 @@ dialog strong,#exportError {color:var(--warning)}
   .desk {grid-template-columns:55fr 3fr 42fr}
   .transfer {visibility:hidden}
   .panel {display:block}
-  #groups {margin:0 0 6px;grid-template-columns:repeat(5,1fr);padding:0;border:none;background:none;box-shadow:none;font-size:13px}
+  #groups {min-height:36px;margin:0 0 6px;grid-template-columns:repeat(5,1fr);padding:0;border:none;background:none;box-shadow:none;font-size:13px}
   .conversation {align-self:end}
   .sections section,footer .wrap {padding-inline:12px}
   nav {gap:20px}
