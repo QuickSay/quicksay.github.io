@@ -52,6 +52,7 @@ let selected = 0;
 let editing = false;
 let original = null;
 let insertionEnd = null;
+let imeKey = "";
 
 function selectPhrase(index, focus) {
   if (!results.length) return;
@@ -146,7 +147,7 @@ digitKeys.onchange = () => {
 
 function updateDraft() {
   if (!draft.value) insertionEnd = null;
-  byId("chatForm").classList.toggle("long", draft.value.length > 70);
+  byId("chatForm").classList.toggle("long", draft.value.length > 70 || draft.value.includes("\n"));
   byId("send").disabled = !draft.value.trim();
   byId("count").textContent = draft.value ? Array.from(draft.value).length + " 字" : "";
 }
@@ -162,13 +163,17 @@ function activate(index) {
   updateDraft();
   if (matchMedia("(max-width:760px)").matches) {
     byId("chatForm").scrollIntoView({ block: "nearest" });
+  } else {
+    draft.scrollIntoView({ block: "nearest" });
   }
   if (draft.selectionEnd !== draft.value.length) return;
   draft.scrollTop = phrase.text.length > 70 ? previousHeight - draft.clientHeight : draft.scrollHeight;
 }
 draft.oninput = updateDraft;
 draft.onpointerdown = () => { insertionEnd = null; };
+draft.onblur = () => { imeKey = ""; };
 draft.onkeyup = event => {
+  if (event.code === imeKey) imeKey = "";
   // WebKit 用键盘首次进入输入框时会把光标移到开头。
   if (event.key === "Tab" && insertionEnd !== null) draft.setSelectionRange(insertionEnd, insertionEnd);
   insertionEnd = null;
@@ -178,10 +183,15 @@ function composing(event) {
 }
 
 draft.onkeydown = e => {
-  if (composing(e)) return;
+  if (composing(e)) {
+    // 输入法上屏后的首个重复按键在部分浏览器中仍可能是 repeat=false。
+    if (/^(?:Digit\d|Numpad\d|Enter|NumpadEnter)$/.test(e.code)) imeKey = e.code;
+    return;
+  }
+  if (imeKey && e.code === imeKey) return e.preventDefault();
   if (e.key === "Enter" && !e.shiftKey) {
     e.preventDefault();
-    byId("chatForm").requestSubmit();
+    if (!e.repeat) byId("chatForm").requestSubmit();
   }
   if (e.key === "Escape") {
     if (results.length) selectPhrase(selected, true);
