@@ -75,7 +75,10 @@ function render() {
   results = query ? groups.flatMap(g => g.phrases).filter(p =>
     [p.text, p.remark].some(value => value.toLowerCase().includes(query))
   ) : groups[current].phrases;
-  byId("groupMenu").querySelector("span").textContent = query ? "全部" : groups[current].group;
+  const menu = byId("groupMenu");
+  const group = query ? "全部" : groups[current].group;
+  menu.querySelector("span").textContent = group;
+  menu.setAttribute("aria-label", group + "，显示或隐藏短语分组");
   Array.from(tabs.children).forEach((button, i) => button.setAttribute("aria-pressed", String(!query && current === i)));
   list.replaceChildren();
   list.setAttribute("role", results.length ? "listbox" : "status");
