@@ -199,14 +199,6 @@ window.addEventListener("keydown", event => {
   if (composing(event) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       document.querySelector("dialog[open]")) return;
   const target = document.activeElement;
-  const digit = /^\d$/.test(key) ? key : /^(?:Digit|Numpad)(\d)$/.exec(code)?.[1];
-  if (digit && target !== draft && target !== search && event.target !== draft && event.target !== search) {
-    const index = keys.indexOf(digit);
-    if (!results[index]) return;
-    event.preventDefault();
-    if (!event.repeat) activate(index);
-    return;
-  }
   if (key === "Escape" && target.closest(".panel")) {
     if (target === search || search.value) {
       changeGroup(current);
@@ -222,9 +214,17 @@ window.addEventListener("keydown", event => {
   const onPage = target === document.body;
   if (!onPage && target !== search && !list.contains(target) && !tabs.contains(target)) return;
   const rect = list.getBoundingClientRect();
-  if (onPage && (rect.bottom < 0 || rect.top >= innerHeight)) return;
+  if (!results.length || rect.bottom <= 0 || rect.top >= innerHeight) return;
   if (key === "Enter" && tabs.contains(target)) return;
   if (target === search && !["ArrowUp", "ArrowDown", "Enter"].includes(key)) return;
+  const digit = /^\d$/.test(key) ? key : /^(?:Digit|Numpad)(\d)$/.exec(code)?.[1];
+  if (digit) {
+    const index = keys.indexOf(digit);
+    if (!results[index]) return;
+    event.preventDefault();
+    if (!event.repeat) activate(index);
+    return;
+  }
   const step = { ArrowUp: -2, ArrowDown: 2, ArrowLeft: -1, ArrowRight: 1 }[key];
   if (list.contains(target) && (key === "Home" || key === "End")) {
     selectPhrase(key === "Home" ? 0 : results.length - 1, true);
