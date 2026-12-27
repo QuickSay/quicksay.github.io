@@ -50,13 +50,14 @@ let results = [];
 let selected = 0;
 let editing = false;
 let original = null;
+let insertionEnd = null;
 
 function selectPhrase(index, focus) {
   if (!results.length) return;
   selected = (index + results.length) % results.length;
   for (const [i, button] of Array.from(list.children).entries()) {
     button.tabIndex = i === selected ? 0 : -1;
-    button.setAttribute("aria-current", String(i === selected));
+    button.setAttribute("aria-selected", String(i === selected));
   }
   const button = list.children[selected];
   if (focus) button.focus({ preventScroll: true });
@@ -65,6 +66,7 @@ function selectPhrase(index, focus) {
   if (top + button.offsetHeight > list.scrollTop + list.clientHeight) {
     list.scrollTop = top + button.offsetHeight - list.clientHeight;
   }
+  if (focus) button.scrollIntoView({ block: "nearest" });
 }
 
 function render() {
@@ -75,6 +77,9 @@ function render() {
   byId("groupMenu").querySelector("span").textContent = query ? "全部" : groups[current].group;
   Array.from(tabs.children).forEach((button, i) => button.setAttribute("aria-pressed", String(!query && current === i)));
   list.replaceChildren();
+  list.setAttribute("role", results.length ? "listbox" : "status");
+  const name = query ? "搜索结果" : groups[current].group + "短语";
+  list.setAttribute("aria-label", name + (editing ? "，选择要编辑的短语" : "，选择后输入"));
   list.scrollTop = 0;
   byId("keyRange").hidden = results.length < 2;
   byId("lastKey").textContent = results.length >= keys.length ? "9、0" : String(results.length);
@@ -88,6 +93,8 @@ function render() {
   }
   results.forEach((phrase, i) => {
     const button = document.createElement("button");
+    button.setAttribute("role", "option");
+    if (keys[i]) button.setAttribute("aria-keyshortcuts", keys[i]);
     const label = document.createElement("span");
     label.textContent = phrase.remark || phrase.text;
     button.title = phrase.text;
@@ -125,6 +132,7 @@ byId("groupMenu").onclick = event => {
 search.oninput = render;
 
 function updateDraft() {
+  if (!draft.value) insertionEnd = null;
   byId("chatForm").classList.toggle("long", draft.value.length > 70);
   byId("send").disabled = !draft.value.trim();
   byId("count").textContent = draft.value ? Array.from(draft.value).length + " 字" : "";
@@ -137,17 +145,30 @@ function activate(index) {
   const start = draft.selectionStart;
   const previousHeight = draft.scrollHeight;
   draft.setRangeText(phrase.text, start, draft.selectionEnd, "end");
+  insertionEnd = draft.selectionEnd;
   updateDraft();
+  if (matchMedia("(max-width:760px)").matches) {
+    byId("chatForm").scrollIntoView({ block: "nearest" });
+  }
   if (draft.selectionEnd !== draft.value.length) return;
   draft.scrollTop = phrase.text.length > 70 ? previousHeight - draft.clientHeight : draft.scrollHeight;
 }
 draft.oninput = updateDraft;
+draft.onpointerdown = () => { insertionEnd = null; };
+draft.onkeyup = event => {
+  // WebKit 用键盘首次进入输入框时会把光标移到开头。
+  if (event.key === "Tab" && insertionEnd !== null) draft.setSelectionRange(insertionEnd, insertionEnd);
+  insertionEnd = null;
+};
 draft.onkeydown = e => {
   if (e.key === "Enter" && !e.isComposing && !e.shiftKey) {
     e.preventDefault();
     byId("chatForm").requestSubmit();
   }
-  if (e.key === "Escape" && !e.isComposing) selectPhrase(selected, true);
+  if (e.key === "Escape" && !e.isComposing) {
+    if (results.length) selectPhrase(selected, true);
+    else search.focus();
+  }
 };
 byId("chatForm").onsubmit = e => {
   e.preventDefault();
@@ -168,13 +189,28 @@ byId("reset").onclick = () => {
   selectPhrase(0, true);
 };
 
-document.addEventListener("keydown", event => {
-  const { key, target } = event;
+window.addEventListener("keydown", event => {
+  const { key, code } = event;
   if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       document.querySelector("dialog[open]")) return;
-  if (target === search && key === "Escape") {
-    changeGroup(current);
-    selectPhrase(0, true);
+  const target = document.activeElement;
+  const digit = /^\d$/.test(key) ? key : /^(?:Digit|Numpad)(\d)$/.exec(code)?.[1];
+  if (digit && target !== draft && target !== search && event.target !== draft && event.target !== search) {
+    const index = keys.indexOf(digit);
+    if (!results[index]) return;
+    event.preventDefault();
+    activate(index);
+    return;
+  }
+  if (key === "Escape" && target.closest(".panel")) {
+    if (target === search || search.value) {
+      changeGroup(current);
+      selectPhrase(0, true);
+    } else if (editing) {
+      const previous = selected;
+      setEditing(false);
+      selectPhrase(previous, true);
+    } else return;
     event.preventDefault();
     return;
   }
@@ -185,7 +221,9 @@ document.addEventListener("keydown", event => {
   if (key === "Enter" && tabs.contains(target)) return;
   if (target === search && !["ArrowUp", "ArrowDown", "Enter"].includes(key)) return;
   const step = { ArrowUp: -2, ArrowDown: 2, ArrowLeft: -1, ArrowRight: 1 }[key];
-  if (step) {
+  if (list.contains(target) && (key === "Home" || key === "End")) {
+    selectPhrase(key === "Home" ? 0 : results.length - 1, true);
+  } else if (step) {
     let next = selected + step;
     if (step === 2 && next >= results.length) next = selected % 2;
     if (step === -2 && next < 0) {
@@ -194,10 +232,9 @@ document.addEventListener("keydown", event => {
     }
     selectPhrase(target === search ? 0 : next, true);
   } else if (key === "Enter") activate(selected);
-  else if (keys.includes(key) && results[keys.indexOf(key)]) activate(keys.indexOf(key));
   else return;
   event.preventDefault();
-});
+}, true);
 
 function setEditing(value) {
   editing = value;
@@ -279,6 +316,8 @@ byId("password").onclick = async () => {
 function showImage() {
   byId("lightbox").querySelector("img").src = document.querySelector(".preview img").src;
   byId("lightbox").showModal();
+  const image = byId("original");
+  image.scrollTo((image.scrollWidth - image.clientWidth) / 2, 0);
 }
 byId("enlarge").onclick = showImage;
 document.querySelector(".preview").onclick = showImage;
@@ -288,4 +327,34 @@ document.querySelectorAll("[data-close]").forEach(button => {
 byId("lightbox").onclick = e => {
   if (e.target === byId("lightbox")) byId("lightbox").close();
 };
+
+function offerHint() {
+  const key = "quicksay.hintSeen";
+  try { if (localStorage.getItem(key)) return; } catch {}
+
+  const demo = byId("demo");
+  const hint = document.createElement("small");
+  hint.textContent = "点我试试";
+  hint.setAttribute("aria-hidden", "true");
+  const timer = setTimeout(() => {
+    list.firstElementChild.append(hint);
+    remember();
+    setTimeout(dismiss, 5000);
+  }, 3500);
+
+  function remember() {
+    try { localStorage.setItem(key, "1"); } catch {}
+  }
+  function dismiss() {
+    clearTimeout(timer);
+    hint.remove();
+    remember();
+    demo.removeEventListener("pointerdown", dismiss);
+    demo.removeEventListener("focusin", dismiss);
+  }
+  demo.addEventListener("pointerdown", dismiss);
+  demo.addEventListener("focusin", dismiss);
+}
+
 render();
+offerHint();
