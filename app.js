@@ -44,6 +44,7 @@ const editMode = byId("editMode");
 const category = byId("category");
 const content = byId("content");
 const backup = byId("backup");
+const digitKeys = byId("digitKeys");
 const keys = "1234567890";
 let current = 0;
 let results = [];
@@ -94,15 +95,16 @@ function render() {
   results.forEach((phrase, i) => {
     const button = document.createElement("button");
     button.setAttribute("role", "option");
-    if (keys[i]) button.setAttribute("aria-keyshortcuts", keys[i]);
+    const key = digitKeys.checked && keys[i];
+    if (key) button.setAttribute("aria-keyshortcuts", key);
     const label = document.createElement("span");
     label.textContent = phrase.remark || phrase.text;
     button.title = phrase.text;
     button.classList.toggle("remark", Boolean(phrase.remark));
     button.append(label);
-    if (editing || keys[i]) {
+    if (editing || key) {
       const badge = document.createElement("b");
-      badge.textContent = editing ? "✎" : keys[i];
+      badge.textContent = editing ? "✎" : key;
       badge.setAttribute("aria-hidden", "true");
       button.append(badge);
     }
@@ -133,6 +135,11 @@ byId("groupMenu").onclick = event => {
   event.currentTarget.setAttribute("aria-expanded", String(!tabs.hidden));
 };
 search.oninput = render;
+digitKeys.onchange = () => {
+  const previous = selected;
+  render();
+  selectPhrase(previous, false);
+};
 
 function updateDraft() {
   if (!draft.value) insertionEnd = null;
@@ -222,6 +229,7 @@ window.addEventListener("keydown", event => {
   if (target === search && !["ArrowUp", "ArrowDown", "Enter"].includes(key)) return;
   const digit = /^\d$/.test(key) ? key : /^(?:Digit|Numpad)(\d)$/.exec(code)?.[1];
   if (digit) {
+    if (!digitKeys.checked || event.target === draft || event.target === search) return;
     const index = keys.indexOf(digit);
     if (!results[index]) return;
     event.preventDefault();

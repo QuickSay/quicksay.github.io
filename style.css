@@ -169,7 +169,10 @@ h1 span svg {position:absolute;left:-2%;width:106%;height:.34em;bottom:-.08em;z-
 #send:disabled {background:var(--reply);color:var(--link)}
 .hint,.mobileHint,#editHint {margin:22px auto 0;font-size:14px;color:var(--secondary);min-height:26px;justify-content:center}
 .hint {gap:22px;min-height:26px}
-.hint>span+span:before {content:"";width:1px;height:14px;background:var(--line);margin-right:15px}
+.hint label {display:flex;align-items:center;gap:6px;min-height:24px;cursor:pointer}
+.hint .mobileKeys {display:none}
+#digitKeys {margin:0;accent-color:var(--link);cursor:pointer}
+.hint>*+*:before {content:"";width:1px;height:14px;background:var(--line);margin-right:15px}
 kbd {display:inline-block;font:13px/21px "Segoe UI",system-ui,sans-serif;text-align:center;padding:0 6px;min-width:23px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--paper);color:var(--text)}
 .downloads,.version {justify-content:center}
 .hero:has(#hint[hidden]):has(#editHint[hidden]) .downloads {margin-top:78px}
@@ -249,7 +252,9 @@ dialog strong,#exportError {color:var(--warning)}
   #screen ul {font-size:15px}
 }
 @media (max-width:760px) {
-  nav,.transfer,.hint,.lead span {display:none}
+  nav,.transfer,.hint>span,.hint label>span,.hint>*+*:before,.lead span {display:none}
+  .hint {display:inline-flex;margin:10px 10px 0 0;vertical-align:middle;font-size:13px}
+  .hint .mobileKeys {display:inline}
   .bar {height:55px}
   .brand {font-size:21px;gap:4px}
   .brand img {width:32px}
@@ -288,7 +293,7 @@ dialog strong,#exportError {color:var(--warning)}
   #send {padding:6px 12px}
   #draft {font-size:16px;height:53px}
   #draft::placeholder {font-size:14px}
-  .mobileHint {display:block!important}
+  .mobileHint {display:inline-block!important;vertical-align:middle}
   .mobileHint,#editHint {margin-top:10px;font-size:13px;min-height:21px}
   .hero:has(#editHint:not([hidden])) .mobileHint {display:none!important}
   .hero:has(#hint[hidden]):has(#editHint[hidden]) .downloads {margin-top:17px}
