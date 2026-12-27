@@ -46,7 +46,7 @@
         <a href="#uses">使用场景</a><a href="#screen">软件截图</a><a href="#start">快速上手</a><a href="#faq">常见问题</a>
       </nav>
       <div class="preferences">
-        <a class="source" href="https://github.com/DarkKandaoMaster/QuickSay"><svg><use href="#github"/></svg>GitHub<svg class="small"><use href="#arrow"/></svg></a>
+        <a class="source" href="https://github.com/DarkKandaoMaster/QuickSay"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true" class="small"><use href="#arrow"/></svg></a>
         <label class="theme">
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <g class="system"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></g>
@@ -74,13 +74,13 @@
           <div class="window">
             <div class="titlebar">
               <strong><img src="assets/logo.svg" alt="" width="19" height="19">QuickSay</strong>
-              <button id="editMode" aria-pressed="false"><svg><use href="#edit"/></svg><span>编辑短语</span></button>
-              <button id="export"><svg><use href="#downloadIcon"/></svg>导出备份</button>
+              <button id="editMode" aria-pressed="false"><svg aria-hidden="true"><use href="#edit"/></svg><span>编辑短语</span></button>
+              <button id="export"><svg aria-hidden="true"><use href="#downloadIcon"/></svg>导出备份</button>
             </div>
             <div class="tools">
-              <button id="groupMenu" aria-controls="groups" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span>常用</span></button>
-              <label><svg><use href="#search"/></svg><input type="search" id="searchBox" placeholder="搜索短语" aria-label="搜索所有分组的短语" aria-controls="phrases"></label>
-              <button id="add" aria-label="添加短语" title="添加短语"><svg><use href="#plus"/></svg></button>
+              <button id="groupMenu" aria-controls="groups" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><span>常用</span></button>
+              <label><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="searchBox" placeholder="搜索短语" aria-label="搜索所有分组的短语" aria-controls="phrases"></label>
+              <button id="add" aria-label="添加短语" title="添加短语"><svg aria-hidden="true"><use href="#plus"/></svg></button>
             </div>
             <div id="phrases" role="listbox" tabindex="-1" aria-label="短语列表" aria-describedby="panelHelp"></div>
           </div>
@@ -91,8 +91,8 @@
         </svg>
         <section class="conversation" aria-label="模拟聊天">
           <div class="chatbar">
-            <strong><svg><use href="#chat"/></svg>模拟聊天</strong>
-            <button id="reset" title="重置聊天"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 1 9"/></svg>重置</button>
+            <strong><svg aria-hidden="true"><use href="#chat"/></svg>模拟聊天</strong>
+            <button id="reset" title="重置聊天"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 1 9"/></svg>重置</button>
           </div>
           <div id="history" role="log" aria-live="polite" aria-relevant="additions" aria-label="聊天记录" tabindex="0">
             <div class="incoming">
@@ -110,13 +110,13 @@
           <form id="chatForm">
             <textarea id="draft" aria-label="聊天输入框" placeholder="点一条短语试试…" rows="2"></textarea>
             <div><span id="count" aria-live="polite"></span>
-              <button id="send" disabled>发送<svg viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-7-8-3Zm8 3 10-11"/></svg></button>
+              <button id="send" disabled>发送<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3-7-8-3Zm8 3 10-11"/></svg></button>
             </div>
           </form>
         </section>
       </div>
       <div class="hint" id="hint">
-        <span><svg viewBox="0 0 24 24"><path d="m4 3 16 10-7 1-3 7Z" fill="var(--sky)"/></svg>点击短语</span>
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 3 16 10-7 1-3 7Z" fill="var(--sky)"/></svg>点击短语</span>
         <label title="启用数字键输入短语">
           <input type="checkbox" id="digitKeys" checked>
           <span>按 <kbd>1</kbd><span id="keyRange">– <kbd id="lastKey">8</kbd></span> 输入</span>
@@ -127,13 +127,13 @@
       <p id="editHint" hidden>选择要修改的短语，或点「完成编辑」退出。</p>
       <p class="mobileHint">上下滑动看更多短语，点「＋」添加。</p>
       <div class="downloads" id="download">
-        <a class="primary" href="https://github.com/DarkKandaoMaster/QuickSay/releases/latest/download/QuickSay.exe"><svg><use href="#downloadIcon"/></svg>GitHub 下载</a>
+        <a class="primary" href="https://github.com/DarkKandaoMaster/QuickSay/releases/latest/download/QuickSay.exe"><svg aria-hidden="true"><use href="#downloadIcon"/></svg>GitHub 下载</a>
         <div class="cloud">
-          <a href="https://wwlt.lanzoum.com/b014wmlo5g" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9M12 11v10m-4-4 4 4 4-4"/></svg>蓝奏云下载</a>
-          <button id="password" title="复制提取码 star" aria-label="复制蓝奏云提取码 star"><span>提取码 star</span><svg><use href="#copy"/></svg></button>
+          <a href="https://wwlt.lanzoum.com/b014wmlo5g" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9M12 11v10m-4-4 4 4 4-4"/></svg>蓝奏云下载</a>
+          <button id="password" title="复制提取码 star" aria-label="复制蓝奏云提取码 star"><span>提取码 star</span><svg aria-hidden="true"><use href="#copy"/></svg></button>
         </div>
       </div>
-      <p class="version"><svg viewBox="0 0 16 16" fill="currentColor" stroke="none"><path fill="currentColor" stroke="none" d="M0 2 6.5 1v6.5H0zM7.5.9 16 0v7.5H7.5zM0 8.5h6.5V15L0 14zm7.5 0H16V16l-8.5-1z"/></svg>Windows 10/11　·　<a href="https://github.com/DarkKandaoMaster/QuickSay/releases/latest">最新版</a>　·　绿色免安装</p>
+      <p class="version"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" stroke="none"><path fill="currentColor" stroke="none" d="M0 2 6.5 1v6.5H0zM7.5.9 16 0v7.5H7.5zM0 8.5h6.5V15L0 14zm7.5 0H16V16l-8.5-1z"/></svg>Windows 10/11　·　<a href="https://github.com/DarkKandaoMaster/QuickSay/releases/latest">最新版</a>　·　绿色免安装</p>
       <output id="status" role="status"></output>
     </section>
     <div class="wrap sections">
@@ -182,7 +182,7 @@
             <li>加了备注，列表里就只显示备注。</li>
             <li>点图钉固定窗口，连续输入好几条。</li>
           </ul>
-          <button id="enlarge"><svg><use href="#search"/></svg>查看原图</button>
+          <button id="enlarge"><svg aria-hidden="true"><use href="#search"/></svg>查看原图</button>
         </div>
         <button class="preview" aria-label="放大软件截图"><img src="assets/quicksay.webp" alt="QuickSay 的 AI 提示词分组，短语分两列排列，右上角有蓝色快捷键角标" loading="lazy" width="770" height="797"></button>
       </section>
